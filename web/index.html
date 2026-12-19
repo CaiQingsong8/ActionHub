@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ActionHub · 个人行动中枢</title>
+<link rel="stylesheet" href="/app.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div><small>ACTIONHUB / LOCAL FIRST</small><h1>个人行动中枢</h1><p>把项目拆成行动，再把行动排进今天。</p></div><button id="new" class="primary" type="button">＋ 新建项目</button></header>
+<main>
+<p id="notice" role="status" hidden></p>
+<div class="overview"><section class="tile"><small>今日任务</small><strong id="today-count">—</strong><span id="today-date"></span></section><section class="tile"><small>项目工期</small><strong id="forecast">—</strong><span id="coverage"></span></section></div>
+<nav aria-label="看板"><button type="button" data-view="today">今日行动</button><button type="button" data-view="projects">全部项目</button><button type="button" data-view="links">项目依赖</button></nav>
+<section id="view" aria-live="polite"></section>
+</main>
+<dialog id="editor">
+<form id="create">
+<h2>新建 Markdown 项目</h2>
+<label>项目 ID（小写字母、数字、短横线） <input name="id" required pattern="[a-z0-9][a-z0-9\-]{0,62}" maxlength="63" placeholder="my-project"></label>
+<label>计划内容 <textarea required name="markdown" rows="12" spellcheck="false"></textarea></label>
+<div class="actions"><button id="cancel" type="button">取消</button><button class="primary">保存项目</button></div>
+</form>
+</dialog>
+</body>
+</html>
